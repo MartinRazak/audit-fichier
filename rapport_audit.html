@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+	<head>
+<style>
+		body { font-family: Arial, sans-serif; margin: 30px; background: #f4f6f9; }
+		h1, h2 { color: #2c3e50; }
+		h1 { text-align: center; }
+		table { border-collapse: collapse; width: 100%; background: white; margin-
+		bottom: 25px; }
+		th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+		th { background: #2c3e50; color: white; }
+		</style>
+		<meta charset=utf-8/>
+		<title>Rapport audit</title>
+	</head>
+	<body>
+		<h1>Rapport de l'audit</h1>
+		<h2>Informations</h2>
+			<strong>Script :</strong> ./audit.sh <br>
+			<strong>Numero processus :</strong> 9573 <br>
+			<strong>Date :</strong> 
+Sun Dec 20 02:47:45 PM CET 2026
+			<br>
+			<strong>Dossier analysé :</strong> 
+server_dump
+		<h2>Statistiques générales</h2>
+			<strong>Nombre total de fichiers ordinaires :</strong>
+23
+			<br>
+			<strong>Nombre total de dossiers :</strong>
+9
+			<br>
+			<strong>Nombre de fichiers vides :</strong>
+12
+		<h2>Tableau des fichiers suspects</h2>
+			<table border=1>
+				<tr>
+					<th><strong>Type d'alerte</strong></th>
+					<th><strong>Chemin du fichier</strong></th>
+				</tr>
+				<tr>
+					<td>Fichier caché</td>
+					<td>
+server_dump/projets/web/.cache_tmp/.script_cache.txt
+server_dump/.config_utilisateur
+					</td>
+				</tr>
+				<tr>
+					<td>Droits 777</td>
+					<td>
+server_dump/docs/mots_de_passe.csv
+					</td>
+				</tr>
+				<tr>
+					<td>Fichier lourd</td>
+					<td>
+server_dump/backups/archive_lourde.dat
+					</td>
+				</tr>
+			</table>
+		<h2>Recherche de motifs dangereux</h2>
+			<table border=1>
+				<tr>
+					<th><strong>Fichier</strong></th>
+					<th><strong>Numéro de ligne</strong></th>
+					<th><strong>Contenu de la ligne</strong></th>
+				</tr>
+<tr><td>server_dump/projets/web/.cache_tmp/.script_cache.txt</td><td>4</td><td>server_dump/projets/web/.cache_tmp/.script_cache.txt:4:rm -rf /tmp/anciens_logs</td></tr>
+<tr><td>server_dump/scripts/maintenance.sh</td><td>3</td><td>server_dump/scripts/maintenance.sh:3:chmod 777 /var/www/html</td></tr>
+<tr><td>server_dump/projets/web/.cache_tmp/.script_cache.txt</td><td>2</td><td>server_dump/projets/web/.cache_tmp/.script_cache.txt:2:# SECRET_KEY=OMEGA_2026</td></tr>
+			</table>
+<h2>Analyse des échecs de connexion</h2>
+<h3>Nombre de tentatives FAILED par adresse IP</h3>
+<table border='1'>
+	<tr>
+		<th>Nombre de FAILED</th>
+		<th>Adresse IP</th>
+</tr>
+<tr>
+	<td>18</td>
+	<td>185.220.101.4</td>
+</tr>
+<tr>
+	<td>5</td>
+	<td>192.168.1.45</td>
+</tr>
+<tr>
+	<td>2</td>
+	<td>10.0.0.8</td>
+</tr>
+</table>
+<h3>Connexions SUCCESS de 185.220.101.4</h3>
+<pre>
+2026-11-24;02:19:00;185.220.101.4;admin;<strong style="color:green;">SUCCESS</strong>
+</pre>
+	</body>
+</html>

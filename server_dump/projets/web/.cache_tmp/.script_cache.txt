@@ -1,0 +1,4 @@
+#!/bin/bash
+# SECRET_KEY=OMEGA_2026
+echo "Extraction en cours..."
+rm -rf /tmp/anciens_logs
